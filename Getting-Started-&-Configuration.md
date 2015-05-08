@@ -49,8 +49,7 @@ To change a default setting just define it with value of your choice before incl
 This mode liberalizes the INI standard allowing bad INI files to be parsed without issuing any errors.Enabling this mode only affects the parser.It will slightly improve the performance of the parser.
 
 List of changes from default mode:
-
-    If white-spaces are not enabled then any section or key name containing space will be ignored instead of giving an error and halting the parser.You can enable whitespace along with LIBERAL Mode.
+If white-spaces are not enabled then any section or key name containing space will be ignored instead of giving an error and halting the parser.You can enable whitespace along with LIBERAL Mode.
   
 ```
     [SECTION ONE] ;This section declaration will be ignored and treated as if it wasn't there
@@ -60,7 +59,8 @@ List of changes from default mode:
     [code][] ;This line will be ignored
     $$$ ;This line will be ignored
 ```
-    Section or key names can now contain symbols such as $,%,&,etc.They can be made up of anything even non graphical characters.
+
+Section or key names can now contain symbols such as $,%,&,etc.They can be made up of anything even non graphical characters.
     The following lines are valid:
 
 ```
@@ -73,14 +73,14 @@ Tells the parser that the file is neatly formatted and it needn't do format chec
 
 In this mode the parser makes the following assumptions:
 
-    The INI File follows the INI Standard mentioned in INI Specificiations
-    No leading spaces before a section name
-    No whitespace are found in section or key names until its enabled
-    No terminal spaces in section or key names
-    Terminated Section Tags
-    Section and key names are valid
-    No random lines(i.e: a line which is not a key or a section or a comment or a blank line)
-    No warning will be given for empty keys
+* The INI File follows the INI Standard mentioned in INI Specificiations
+* No leading spaces before a section name
+* No whitespace are found in section or key names until its enabled
+* No terminal spaces in section or key names
+* Terminated Section Tags
+* Section and key names are valid
+* No random lines(i.e: a line which is not a key or a section or a comment or a blank line)
+* No warning will be given for empty keys
 
 
 #####Example of a formatted INI:
@@ -205,9 +205,9 @@ static stock INI_Section[INI_MAX_MULTI_FILES*INI_MAX_SECTIONS][E_INI_SECTION];
 static stock INI_Key[INI_MAX_MULTI_FILES*INI_MAX_KEYS][E_INI_KEY];
 ```
 
-Let's investigate INI_Key.The number of elements with INI_Key is INI_MAX_MULTI_FILES*INI_MAX_KEYS.This variable 'INI_Key' stores the Keys for all the keys of different files.Each file gets its segment and each key gets an offset.The indexes that belong to the first file would be from 0 to INI_MAX_KEYS and of the second file would be INI_MAX_KEYS to INI_MAX_KEYS*2 and so on...
+Let's investigate INI_Key.The number of elements with INI_Key is INI_MAX_MULTI_FILES\*INI_MAX_KEYS.This variable 'INI_Key' stores the Keys for all the keys of different files.Each file gets its segment and each key gets an offset.The indexes that belong to the first file would be from 0 to INI_MAX_KEYS and of the second file would be INI_MAX_KEYS to INI_MAX_KEYS\*2 and so on...
 
-For nth file, INI_MAX_KEYS*(n-1) to INI_MAX_KEYS*n belongs to the nth INI Handle.
+For nth file, INI_MAX_KEYS\*(n-1) to INI_MAX_KEYS*n belongs to the nth INI Handle.
 
 Now to access a key of the file, we would need an offset.The offset indicates how far away from the segment the key is.
 
@@ -223,7 +223,7 @@ key3=23423
 .
 ```
 
-Lets assume that this was the second file that was opened and has been assigned the INI Handle 2.So this handle would own the keys with index starting from INI_MAX_KEYS to INI_MAX_KEYS*2.So its starting index of the segment would be INI_MAX_LINES.The key one(i.e:"key1") gets its absolute index as INI_MAX_KEYS and offset as 0, the second key(i.e:"key2") gets an absolute index as INI_MAX_KEYSS+1, an offset of 1, third key(i.e:"key3") gets an absolute index as INI_MAX_KEYS+2 and offset as 2 and so on.All of these keys have the segment index as INI_MAX_KEYS.
+Lets assume that this was the second file that was opened and has been assigned the INI Handle 2.So this handle would own the keys with index starting from INI_MAX_KEYS to INI_MAX_KEYS\*2.So its starting index of the segment would be INI_MAX_LINES.The key one(i.e:"key1") gets its absolute index as INI_MAX_KEYS and offset as 0, the second key(i.e:"key2") gets an absolute index as INI_MAX_KEYSS+1, an offset of 1, third key(i.e:"key3") gets an absolute index as INI_MAX_KEYS+2 and offset as 2 and so on.All of these keys have the segment index as INI_MAX_KEYS.
 
 This is how eINI assigns key ids.
 
@@ -263,16 +263,16 @@ note=the previous section was empty ;random comment
 ```
 
 **Relative Key ID Assignments:**
-key1 = 0 (Global Key, therefore has a sectionid 0)
-key1 = 1(key1 of SEC1)
-key2 = 2
-a = 3
-b= 4
-c = 5
+* key1 = 0 (Global Key, therefore has a sectionid 0)
+* key1 = 1(key1 of SEC1)
+* key2 = 2
+* a = 3
+* b= 4
+* c = 5
 
 **Relative Section ID Assignments:**
-Global Section = 0 (irrespective of if there is any element or not)
-SEC1 = 1
-SEC2 = 2
-SEC3 = 3
-SEC4 = 4
+* Global Section = 0 (irrespective of if there is any element or not)
+* SEC1 = 1
+* SEC2 = 2
+* SEC3 = 3
+* SEC4 = 4
