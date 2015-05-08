@@ -39,11 +39,8 @@ Gets the value of a key as a string.
 **Remarks:**Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
 
 ```
@@ -74,13 +71,9 @@ This function interprets the value of the given key and tells the Boolean value 
 **Remarks:**Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 INI_ERR_INVALID_BOOL - The value cannot be interpreted (value is not acceptable)
 
 
@@ -132,13 +125,9 @@ Gets the integral value of a key
 Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance. Variable will be set to zero if the value associated with the key is not numeric
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 
 ```
 new var;
@@ -170,11 +159,8 @@ Use keyid parameter when ever possible or at least sectionid parameter if known 
 Some precision will be lost while the key value which is read as string is converted to a float
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
 
 
@@ -208,13 +194,9 @@ Use keyid parameter when ever possible or at least sectionid parameter if known 
 variable will be set to the integral value of the hex value until an unknown hex digit is encountered or end of the value
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 
 ```
 new var;
@@ -246,13 +228,9 @@ Use keyid parameter when ever possible or at least sectionid parameter if known 
 variable will be set to the integral value of the hex value until an unknown binary digit is encountered or end of the value
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 
 ```
 new var;
@@ -285,13 +263,9 @@ Parses an array key and fills the given array with the correct values.
 * Filling of the array will stop if an exception occurs
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 
 ```
 new var[5];
@@ -325,13 +299,9 @@ Use keyid parameter when ever possible or at least sectionid parameter if known 
 Filling of the array will stop if an exception occurs
 
 **Exceptions:**
-
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
-
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
-
 INI_ERR_PARSING_FAILED - The parsing of the file failed
-
 
 ```
 new var[5][ENUM];
@@ -409,9 +379,7 @@ It also returns 0 if file was not meant to be parsed(in case of a new file)
 Or an error code
 
 **Exceptions:**
-
 INI_ERR_INVALID_HANDLE - Invalid File Handle
-
 INI_ERR_SYNTAX - The INI file does not meet the required format
 
 ```
