@@ -5,6 +5,7 @@ eINI supports reading by calling reading functions individually as well as dynam
 eINI provides functions to read strings,integers,floats,hexadecimal numbers,binary numbers,arrays,enumerators.It also provides lazy programmers with a function which can be used to read multiple keys simultaneously at the cost efficiency.
 
 These are the functions that can be used to obtain values of the keys.
+
 Function | Description
 -------- | -----------
 ReadString | Gets the value of a key as a string
@@ -17,28 +18,32 @@ ReadArray | Reads an array
 ReadEnum | Reads an enum(fills the whole enum with data)
 ReadFormat | For lazy programmers who want to read multiple keys in one go
 
-####ReadString
+###ReadString
 Gets the value of a key as a string.
 
 **Definition:**INI::ReadString(INI:filehandle,result[],const key[],const section[]="",keyid=-1,sectionid=-1,result_size=sizeof(result),section_size=sizeof(s ection),key_size=sizeof(key))
-**Parameters:**
 
-    filehandle takes the INI Handle on which to operate
-    result is the array where the read string has to be stored
-    key is the name of the key
-    section is the name of the section where the key has to be searched
-    keyid is the relative key id if it is known
-    sectionid is the relative section id if it is known
-    result_size is the size of the result parameter
-    section_size is the size of the section parameter
-    key_size is the size of the key parameter
+**Parameters:**
+* filehandle takes the INI Handle on which to operate
+* result is the array where the read string has to be stored
+* key is the name of the key
+* section is the name of the section where the key has to be searched
+* keyid is the relative key id if it is known
+* sectionid is the relative section id if it is known
+* result_size is the size of the result parameter
+* section_size is the size of the section parameter
+* key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
 
 ```
@@ -53,6 +58,7 @@ INI::ReadString(handle,password,"","",1); //Gets the value of key with keyid 1
 This function interprets the value of the given key and tells the Boolean value associated with it.If the value is equal to '1' or 'true' then the variable parameter will be set to true.If the value is equal to '0' or 'false' then the variable parameter is set to false.
 
 **Definition**:INI::ReadBool(INI:filehandle,&bool:variable,const key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * variable is the boolean variable where the result has to be stored
@@ -64,13 +70,19 @@ This function interprets the value of the given key and tells the Boolean value 
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 INI_ERR_INVALID_BOOL - The value cannot be interpreted (value is not acceptable)
+
 
 ```
 new bool:rcon_password_enabled;
@@ -103,6 +115,7 @@ ReadBool will not touch the variable and will return that it is an invalid bool
 Gets the integral value of a key
 
 **Definition:**INI::ReadInteger(INI:filehandle,&variable,const key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * variable is the variable where the result has to be stored
@@ -114,13 +127,18 @@ Gets the integral value of a key
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
-Use keyid parameter when ever possible or atleast sectionid parameter if known to improve performance. Variable will be set to zero if the value associated with the key is not numeric
+Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance. Variable will be set to zero if the value associated with the key is not numeric
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var;
@@ -134,6 +152,7 @@ INI::ReadInteger(handle,var,"","",1); //Gets the value of key with keyid 1
 Gets a floating point number from the key
 
 **Definition:**INI::ReadFloat(INI:filehandle,&Float:variable,cons t key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * variable is the variable where the result has to be stored
@@ -145,14 +164,19 @@ Gets a floating point number from the key
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
 Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 Some precision will be lost while the key value which is read as string is converted to a float
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var;
@@ -166,6 +190,7 @@ INI::ReadFloat(handle,var,"","",1); //Gets the value of key with keyid 1
 Gets the integral value of a key where the value is expressed in hexadecimal notation
 
 **Definition:**INI::ReadHex(INI:filehandle,&variable,const key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * variable is the variable where the result has to be stored
@@ -177,14 +202,19 @@ Gets the integral value of a key where the value is expressed in hexadecimal not
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
 Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 variable will be set to the integral value of the hex value until an unknown hex digit is encountered or end of the value
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var;
@@ -198,6 +228,7 @@ INI::ReadHex(handle,var,"","",1); //Gets the value of key with keyid 1
 Gets the integral value of a key where the value is expressed in binary notation
 
 **Definition:**INI::ReadBinary(INI:filehandle,&variable,const key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * variable is the variable where the result has to be stored
@@ -209,14 +240,19 @@ Gets the integral value of a key where the value is expressed in binary notation
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
 Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 variable will be set to the integral value of the hex value until an unknown binary digit is encountered or end of the value
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var;
@@ -230,6 +266,7 @@ INI::ReadBinary(handle,var,"","",1); //Gets the value of key with keyid 1
 Parses an array key and fills the given array with the correct values.
 
 **Definition:**INI::ReadArray(INI:filehandle,array[],const key[]="",const section[]="",keyid=-1,sectionid=-1,array_size=sizeof(array),section_size=sizeof(sec tion),key_size=sizeof(key))
+
 **Parameters:**    
 * filehandle takes the INI Handle on which to operate
 * array where the value has to be stored
@@ -242,14 +279,19 @@ Parses an array key and fills the given array with the correct values.
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
 * Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 * Filling of the array will stop if an exception occurs
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var[5];
@@ -264,6 +306,7 @@ Parses an enum key and loads an enum array.
 
 **Definition:**
 INI::ReadEnum(INI:filehandle,enum_array[],enum_unit_size,const key[]="",const section[]="",keyid=-1,sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * array where the value has to be stored
@@ -276,14 +319,19 @@ INI::ReadEnum(INI:filehandle,enum_array[],enum_unit_size,const key[]="",const se
 * key_size is the size of the key parameter
 
 **Returns:**Returns keyid(relative) if the key is found or an error code
+
 **Remarks:**
 Use keyid parameter when ever possible or at least sectionid parameter if known to improve performance.
 Filling of the array will stop if an exception occurs
 
 **Exceptions:**
+
 INI_KEY_NOT_FOUND - The key whose value was requested was not found in the file
+
 INI_ERR_INVALID_HANDLE - The INI Handle passed is invalid
+
 INI_ERR_PARSING_FAILED - The parsing of the file failed
+
 
 ```
 new var[5][ENUM];
@@ -297,6 +345,7 @@ INI::ReadEnum(handle,var[3],sizeof(var[]),"","",1); //Gets the value of key with
 Read multiple keys in one line at the cost of efficiency.
 
 **Definition:**INI::ReadFormat(INI:filehandle,sectionid,const format[],{Float,_}:...)
+
 **Parameters:**
 filehandle takes the INI Handle on which to operate
 sectionid takes the relative section id
@@ -304,10 +353,12 @@ format must give the type of data of the section in key order
 key1,result1,key2,result2....
 
 **Returns:** 0 always
+
 **Remarks:**
 This function is very slow, so try to avoid using this function
 
 **List of valid specifiers:**
+
 Specifier | Symbol | Data Type
 --------- | ------ | ---------
 Integer Data Type | d or i | Calls ReadInteger to get the integral value
@@ -340,7 +391,8 @@ Dynamic Loading is the other method to read keys.This system is similar to y_ini
 ####ParseINI
 Parses the INI File and caches keys and sections
 
-**Definition:**INI::ParseINI(INI:filehandle,const LoadFunction[] = "",bool:dynamic=false,extra=0,bool:pass_extra=fals e,bool:func_with_key=false);
+**Definition:**INI::ParseINI(INI:filehandle,const LoadFunction[] = "",bool:dynamic=false,extra=0,bool:pass_extra=fals e,bool:func_with_key=false)
+
 **Parameters:**
 * filehandle is the INI Handle which should be parsed
 * LoadFunction is the function name which should be called for dynamic loading
@@ -357,7 +409,9 @@ It also returns 0 if file was not meant to be parsed(in case of a new file)
 Or an error code
 
 **Exceptions:**
+
 INI_ERR_INVALID_HANDLE - Invalid File Handle
+
 INI_ERR_SYNTAX - The INI file does not meet the required format
 
 ```
