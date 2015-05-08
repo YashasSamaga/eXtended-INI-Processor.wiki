@@ -18,6 +18,7 @@ DumpINI | Dumps the contents of a file in the Server Window
 Delete an entire section
 
 **Definition:**INI::DeleteSection(INI:filehandle,const section[]="",sectionid=-1,section_size=sizeof(section))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * section is the name of the section that should be deleted
@@ -41,6 +42,7 @@ INI::DeleteSection(INI:filehandle,"",2); //Delete Section with section id 2
 Deletes a key
 
 **Definition:**INI::DeleteKey(INI:filehandle,const key[],const section[]="",keyid=-1,sectionid=-1,key_size=sizeof(key),section_size=sizeof(section ));
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * key is the name of the key that has to be deleted
@@ -68,6 +70,7 @@ INI::DeleteKey(handle,"DELKEY","");
 Get relative section id from section name
 
 **Definition:**INI::GetSectionID(INI:filehandle,const section[],section_size=sizeof(section))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * section is the name of the section
@@ -87,6 +90,7 @@ INI::GetSectionID(handle,"SECTION");
 Get relative key id from key name
 
 **Definition:**INI::GetKeyID(INI:filehandle,const key[],const section[]="",sectionid=-1,section_size=sizeof(section),key_size=sizeof(key ))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * key is the name of the key
@@ -111,6 +115,7 @@ INI::GetKeyID(handle,"KEY","");
 Get section name from section id
 
 **Definition:**INI::GetSectionName(INI:filehandle,result[],sectionid,result_size=sizeof(result))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * result is the array where the section name has to be stored
@@ -132,6 +137,7 @@ INI::GetSectionName(handle,res,1);
 Get key name from key id
 
 **Definition:**INI::GetKeyName(INI:filehandle,result[],keyid,result_size=sizeof(result))
+
 **Parameters:**
 * filehandle takes the INI Handle on which to operate
 * result is the array where the section name has to be stored
@@ -172,6 +178,7 @@ INI::WriteBuffer(handle);
 Dumps the contents of an INI File on to the Server Window
 
 **Definition:**INI::DumpINI(INI:filehandle)
+
 **Parameters:**
 filehandle takes the INI Handle on which to operate
 
