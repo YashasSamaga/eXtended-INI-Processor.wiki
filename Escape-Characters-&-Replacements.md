@@ -23,6 +23,7 @@ This can be easily fixed with the help of Replace Function provided by eINI.
 Replaces escape characters with their real ASCII Value.
 
 **Definition:**INI::Replace(const src[],dest[],const ReplacementFunction[]="",extra=0,bool:pass_extra=false,sz=sizeof(src),s z_dest=sizeof(dest),sz_rf=sizeof(ReplacementFuncti on))
+
 **Parameters:**
 * src takes the source string
 * dest is the array where the result has to be stored
@@ -53,7 +54,7 @@ INI::Replace("This a \n TEST LINE slash \\ SEMI \;",res);
 ```
 
 ## Custom Replacements:
-Replace has another amazing feature that allows to have your own escape strings.All custom escape sequences must be enclosed within [THE ESCAPE SEQUENCE NAME]. The function will parse the line and call your Replacement Function where you'll decide what to substitute(the integer returned will be substituted) in place of that escape sequence.
+Replace has another amazing feature that allows to have your own escape strings.All custom escape sequences must be enclosed within [THE ESCAPE SEQUENCE NAME]. The function will parse the line and call your Replacement Function where you'll decide what to substitute(the string set using SetReplacementText) in place of that escape sequence.
 
 Lets take an example to understand better:
 
@@ -63,26 +64,49 @@ Replace(str,dest,"MyFunc");
 
 public MyFunc(const text[])
 {
-    if(!strcmp(text,"MAX")) return 20;
-    if(!strcmp(text,"MIN")) return 5;
-
+    if(!strcmp(text,"MAX"))
+    { 
+         new str[] = "32";
+         INI::SetReplacementText(str); 
+         return 1;
+    }
+    if(!strcmp(text,"MIN"))
+    { 
+         new str[] = "5";
+         INI::SetReplacementText(str);
+         return 1;
+    }
+    return 0;
 }
 ```
-
 Now the array dest will have
 "Password must have 20 to 5 characters"
 
-NOTE:Only integers can be substituted
+What you return in the ReplacementFunction matters.The replacement will be carried out only if your Replacement Function returns a non-zero integer.Returning 0 means that eINI won't carry out the replacement and will replace it with "[]".
 
-##### Extra Parameter:
+#### SetReplacementText
+Will set the replacement text
+
+**Definition**:INI::SetReplacementText(const str[])
+
+**Parameters:**
+* str takes the string
+
+Returns: true on success,false on failure
+
+```
+new str[] = "replace text";
+INI::SetReplacementText(str);
+INI::SetReplacementText("text"); //This is not allowed
+```
+
+**Extra Parameter:**
 The extra parameter is passed to the replacement function and it optional.
-
+Code:
 ```
 public MyFunc(extra,text[])
 ```
-
 To use this extra parameter you must enable the extra parameter and pass the extra value to the Replace Function which will in turn pass it to the Replacement Function.
-
 ```
 Replace(str,dest,"MyFunc",playerid,true);
 ```
