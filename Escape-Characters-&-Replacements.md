@@ -36,6 +36,7 @@ Replaces escape characters with their real ASCII Value.
 
 **Returns:**Returns 0 always
 
+You cannot directly use ';' or '#' or characters that are sensitive to the parser directly.Instead you must use the appropriate escape character.
 **List of valid escape characters:**
 
 Name | Escape Character	| Data Type
@@ -46,7 +47,7 @@ Tab | \t | Adds a tab space
 Carriage Return | \r | Adds a carriage reuturn
 New Line | \n | Adds a new line character
 Semi-colon | \; | Replaces '\;' with ';'
-Hash | \# | Replaces '\#' with '#'
+Hash | \\# | Replaces '\\#' with '#'
 Square Brackets	| \[ or \] | Replaces '\[' or '\]' with '[' and ']' respectively
 
 ```
