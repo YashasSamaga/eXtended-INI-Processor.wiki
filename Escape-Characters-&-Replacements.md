@@ -37,6 +37,7 @@ Replaces escape characters with their real ASCII Value.
 **Returns:**Returns 0 always
 
 **List of valid escape characters:**
+
 Name | Escape Character	| Data Type
 ---- | ---------------- | ---------
 Backward Slash | \\ | Replaces '\\' with a single slash
